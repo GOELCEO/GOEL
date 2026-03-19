@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USANA 건강한 하루 | 자연에서 온 영양</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EC;
+    --warm-white: #FBF8F3;
+    --sage: #8A9E7E;
+    --sage-dark: #6B7D61;
+    --sage-light: #C4D4B8;
+    --earth: #B5956A;
+    --earth-dark: #8C7050;
+    --warm-brown: #5C4A35;
+    --text-main: #3A3228;
+    --text-soft: #7A6E62;
+    --text-lighter: #AFA49A;
+    --leaf: #6B8F5E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--warm-white);
+    color: var(--text-main);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(251,248,243,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(138,158,126,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--warm-brown);
+    letter-spacing: 0.08em;
+  }
+  .nav-logo span { color: var(--sage-dark); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  .nav-cta {
+    background: var(--sage-dark);
+    color: #fff !important;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.06em;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--leaf) !important; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 6vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(196,212,184,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(181,149,106,0.12) 0%, transparent 60%);
+  }
+
+  /* leaf decoration */
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: 10%;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(138,158,126,0.18) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+
+  .hero-text { position: relative; z-index: 2; padding-right: 40px; }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--warm-brown);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-soft);
+    max-width: 440px;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--earth);
+    color: #fff;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.25s, transform 0.2s;
+    box-shadow: 0 4px 20px rgba(181,149,106,0.35);
+  }
+  .btn-primary:hover { background: var(--earth-dark); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--sage-dark);
+    padding: 14px 30px;
+    border-radius: 50px;
+    border: 1.5px solid var(--sage-light);
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { background: var(--sage-light); color: var(--warm-brown); transform: translateY(-2px); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  /* Decorative circle illustration */
+  .hero-circle-wrap {
+    position: relative;
+    width: 380px;
+    height: 380px;
+  }
+
+  .hero-circle-outer {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(196,212,184,0.4) 0%, rgba(247,243,236,0.6) 60%, rgba(181,149,106,0.2) 100%);
+    border: 1px solid rgba(138,158,126,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: slowRotate 20s linear infinite;
+    position: relative;
+  }
+
+  .hero-circle-inner {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--cream) 0%, rgba(196,212,184,0.3) 100%);
+    border: 1px solid rgba(138,158,126,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .circle-icon { font-size: 3.5rem; }
+  .circle-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--sage-dark);
+    letter-spacing: 0.05em;
+  }
+
+  /* Orbit dots */
+  .orbit-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--sage);
+    opacity: 0.6;
+  }
+  .orbit-dot:nth-child(1) { top: 10px; left: 50%; transform: translateX(-50%); }
+  .orbit-dot:nth-child(2) { bottom: 10px; right: 12%; background: var(--earth); }
+  .orbit-dot:nth-child(3) { left: 10px; top: 50%; transform: translateY(-50%); background: var(--sage-light); }
+
+  .floating-badge {
+    position: absolute;
+    background: #fff;
+    border: 1px solid rgba(138,158,126,0.25);
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: 0 4px 20px rgba(92,74,53,0.08);
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+  .floating-badge strong { color: var(--warm-brown); font-weight: 500; display: block; font-size: 0.9rem; }
+  .floating-badge:nth-of-type(1) { top: -10px; left: -30px; animation: float 4s ease-in-out infinite; }
+  .floating-badge:nth-of-type(2) { bottom: 20px; right: -30px; animation: float 4s ease-in-out 2s infinite; }
+
+  /* ---- TRUST BAR ---- */
+  .trust-bar {
+    background: var(--cream);
+    border-top: 1px solid rgba(138,158,126,0.2);
+    border-bottom: 1px solid rgba(138,158,126,0.2);
+    padding: 28px 6vw;
+    display: flex;
+    justify-content: center;
+    gap: clamp(30px, 6vw, 80px);
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeIn 0.6s forwards;
+  }
+  .trust-item:nth-child(1) { animation-delay: 0.1s; }
+  .trust-item:nth-child(2) { animation-delay: 0.2s; }
+  .trust-item:nth-child(3) { animation-delay: 0.3s; }
+  .trust-item:nth-child(4) { animation-delay: 0.4s; }
+
+  .trust-icon { font-size: 1.4rem; }
+  .trust-text { font-size: 0.82rem; color: var(--text-soft); letter-spacing: 0.03em; }
+  .trust-text strong { color: var(--warm-brown); display: block; font-size: 0.9rem; font-weight: 500; }
+
+  /* ---- SECTION COMMON ---- */
+  section { padding: 90px 6vw; }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--warm-brown);
+    line-height: 1.25;
+    margin-bottom: 18px;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+
+  .section-desc {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.9;
+    max-width: 560px;
+  }
+
+  /* ---- PRODUCTS ---- */
+  .products-section { background: var(--warm-white); }
+
+  .products-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .products-header .section-desc { margin: 0 auto; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 36px 30px;
+    border: 1px solid rgba(138,158,126,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sage-light), var(--earth));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(92,74,53,0.1); }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-icon { font-size: 2.4rem; margin-bottom: 18px; }
+  .product-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--warm-brown);
+    margin-bottom: 10px;
+  }
+  .product-desc { font-size: 0.85rem; color: var(--text-soft); line-height: 1.8; margin-bottom: 20px; }
+  .product-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .product-tag {
+    font-size: 0.72rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(138,158,126,0.15);
+    color: var(--sage-dark);
+    letter-spacing: 0.03em;
+  }
+
+  /* ---- WHY ---- */
+  .why-section {
+    background: linear-gradient(160deg, var(--cream) 0%, rgba(196,212,184,0.2) 100%);
+    border-radius: 32px;
+    margin: 0 3vw;
+    padding: 80px 6vw;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+
+  .why-feature {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--sage-light);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .feature-content h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--warm-brown);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .feature-content p { font-size: 0.85rem; color: var(--text-soft); line-height: 1.8; }
+
+  .why-visual {
+    background: var(--warm-white);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid rgba(138,158,126,0.2);
+    text-align: center;
+  }
+  .why-visual-icon { font-size: 5rem; margin-bottom: 20px; }
+  .why-visual-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--warm-brown);
+    margin-bottom: 14px;
+  }
+  .why-visual-text { font-size: 0.88rem; color: var(--text-soft); line-height: 1.9; }
+
+  /* ---- TESTIMONIAL ---- */
+  .testimonials-section { background: var(--warm-white); text-align: center; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 50px auto 0;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid rgba(138,158,126,0.15);
+    text-align: left;
+    position: relative;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--sage-light);
+    line-height: 0.5;
+    margin-bottom: 14px;
+  }
+  .testimonial-text {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.85;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sage-light), var(--earth));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  .author-name { font-size: 0.82rem; font-weight: 500; color: var(--warm-brown); }
+  .author-since { font-size: 0.74rem; color: var(--text-lighter); }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    background: linear-gradient(135deg, var(--sage-dark) 0%, var(--leaf) 50%, var(--sage-dark) 100%);
+    text-align: center;
+    padding: 100px 6vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-title em { font-style: italic; opacity: 0.85; }
+  .cta-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 48px;
+    position: relative;
+    line-height: 1.8;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-kakao {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #FEE500;
+    color: #3C1E1E;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+  }
+  .btn-kakao:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+  .btn-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    backdrop-filter: blur(6px);
+  }
+  .btn-phone:hover { background: rgba(255,255,255,0.25); transform: translateY(-3px); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--warm-brown);
+    padding: 48px 6vw 32px;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    letter-spacing: 0.06em;
+  }
+  .footer-logo span { color: var(--sage-light); font-style: italic; }
+  .footer-tagline { font-size: 0.8rem; color: rgba(247,243,236,0.5); margin-top: 6px; }
+
+  .footer-contact { text-align: right; }
+  .footer-contact-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247,243,236,0.45); margin-bottom: 8px; }
+  .footer-contact-num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); letter-spacing: 0.04em; }
+
+  .footer-divider { border: none; border-top: 1px solid rgba(247,243,236,0.1); margin-bottom: 20px; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: 0.75rem; color: rgba(247,243,236,0.35); }
+  .footer-disclaimer { font-size: 0.72rem; color: rgba(247,243,236,0.25); max-width: 480px; text-align: right; line-height: 1.6; }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
+    .hero-subtitle { margin: 0 auto 40px; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { margin-top: 40px; }
+    .why-grid { grid-template-columns: 1fr; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .footer-contact { text-align: left; }
+    .footer-bottom { flex-direction: column; }
+    .footer-disclaimer { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">USANA <span>건강한 하루</span></div>
+  <ul class="nav-links">
+    <li><a href="#products">제품 소개</a></li>
+    <li><a href="#why">왜 유사나인가</a></li>
+    <li><a href="#reviews">후기</a></li>
+    <li><a href="#contact" class="nav-cta">지금 문의하기</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-text">
+    <p class="hero-eyebrow">🌿 자연에서 시작하는 건강</p>
+    <h1 class="hero-title">
+      내 몸이 원하는<br>
+      <em>진짜 영양</em>을<br>
+      매일 채우세요
+    </h1>
+    <p class="hero-subtitle">
+      유사나(USANA)는 세계 최고 수준의 GMP 인증 시설에서 만든 건강기능식품입니다. 자연 유래 성분으로 몸속 깊이 작용해 건강한 일상을 돕습니다.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://open.kakao.com/o/example" class="btn-primary">💬 카카오톡으로 문의하기</a>
+      <a href="#products" class="btn-secondary">제품 살펴보기 →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-circle-wrap">
+      <div class="hero-circle-outer">
+        <span class="orbit-dot"></span>
+        <span class="orbit-dot"></span>
+        <span class="orbit-dot"></span>
+        <div class="hero-circle-inner">
+          <div class="circle-icon">🌱</div>
+          <div class="circle-label">USANA Health</div>
+        </div>
+      </div>
+      <div class="floating-badge">
+        <strong>30년+</strong>건강 연구 역사
+      </div>
+      <div class="floating-badge">
+        <strong>NSF 인증</strong>품질 보증
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="trust-icon">🏆</span>
+    <div class="trust-text"><strong>NSF 국제 인증</strong>안전성 검증</div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">🔬</span>
+    <div class="trust-text"><strong>과학적 배합</strong>연구 기반 설계</div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">🌿</span>
+    <div class="trust-text"><strong>자연 유래 성분</strong>신뢰할 수 있는 원료</div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">💚</span>
+    <div class="trust-text"><strong>만족 보장</strong>30일 환불 정책</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header reveal">
+    <p class="section-eyebrow">제품 라인업</p>
+    <h2 class="section-title">몸이 필요로 하는<br><em>최적의 영양 솔루션</em></h2>
+    <p class="section-desc">각각의 신체 상태와 필요에 맞춰 선택할 수 있는 다양한 제품 라인을 소개합니다.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-icon">🌟</div>
+      <div class="product-name">CellSentials™</div>
+      <div class="product-desc">핵심 영양소를 담은 유사나 대표 제품. 비타민과 미네랄을 균형 있게 공급하여 세포 건강을 지원합니다.</div>
+      <div class="product-tags">
+        <span class="product-tag">항산화</span>
+        <span class="product-tag">면역력</span>
+        <span class="product-tag">세포 영양</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon">🌿</div>
+      <div class="product-name">Hepasil DTX™</div>
+      <div class="product-desc">간 건강을 집중 관리하는 해독 지원 제품. 밀크시슬, 알파 리포산 등 자연 성분이 간 기능을 돕습니다.</div>
+      <div class="product-tags">
+        <span class="product-tag">간 건강</span>
+        <span class="product-tag">해독</span>
+        <span class="product-tag">피로 회복</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon">🫀</div>
+      <div class="product-name">CoQuinone™</div>
+      <div class="product-desc">코엔자임 Q10과 알파 리포산의 강력한 시너지. 심장 건강과 에너지 대사를 동시에 지원합니다.</div>
+      <div class="product-tags">
+        <span class="product-tag">심장 건강</span>
+        <span class="product-tag">에너지</span>
+        <span class="product-tag">항산화</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon">🦴</div>
+      <div class="product-name">Active Calcium™</div>
+      <div class="product-desc">칼슘과 비타민 D의 최적 조합으로 뼈와 치아를 강하게 유지합니다. 성장기와 갱년기 모두에게 권장됩니다.</div>
+      <div class="product-tags">
+        <span class="product-tag">뼈 건강</span>
+        <span class="product-tag">칼슘</span>
+        <span class="product-tag">비타민 D</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon">🧠</div>
+      <div class="product-name">BiOmega™</div>
+      <div class="product-desc">정제된 오메가-3 지방산으로 두뇌, 눈, 심장 건강을 폭넓게 지원합니다. 생선 냄새 없는 고순도 제품.</div>
+      <div class="product-tags">
+        <span class="product-tag">오메가-3</span>
+        <span class="product-tag">두뇌 건강</span>
+        <span class="product-tag">눈 건강</span>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon">✨</div>
+      <div class="product-name">Proflavanol™</div>
+      <div class="product-desc">포도씨 추출물과 비타민 C의 강력한 항산화 콤비. 피부 탄력과 면역 강화를 동시에 지원합니다.</div>
+      <div class="product-tags">
+        <span class="product-tag">피부 건강</span>
+        <span class="product-tag">항산화</span>
+        <span class="product-tag">면역</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" id="why">
+  <div class="why-grid">
+    <div>
+      <p class="section-eyebrow reveal">유사나를 선택하는 이유</p>
+      <h2 class="section-title reveal">과학이 증명한<br><em>30년의 신뢰</em></h2>
+      <p class="section-desc reveal">단순한 영양제가 아닙니다. 전 세계 100만 명 이상이 선택한 유사나는 엄격한 과학적 기준으로 만들어집니다.</p>
+
+      <div class="why-features">
+        <div class="why-feature reveal">
+          <div class="feature-num">01</div>
+          <div class="feature-content">
+            <h4>제약 수준의 품질 관리</h4>
+            <p>의약품과 동일한 GMP 기준을 적용. 라벨에 표기된 성분이 100% 들어있음을 보장합니다.</p>
+          </div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="feature-num">02</div>
+          <div class="feature-content">
+            <h4>NSF 국제 인증 획득</h4>
+            <p>독립 기관의 엄격한 품질 검사를 통과한 제품만을 제공합니다. 운동선수도 안심하고 섭취합니다.</p>
+          </div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="feature-num">03</div>
+          <div class="feature-content">
+            <h4>독자적인 InCelligence™ 기술</h4>
+            <p>세포 수준에서 영양을 최적화하는 유사나만의 독자 기술로 흡수율과 효과를 극대화합니다.</p>
+          </div>
+        </div>
+        <div class="why-feature reveal">
+          <div class="feature-num">04</div>
+          <div class="feature-content">
+            <h4>직접 문의로 최적 제품 추천</h4>
+            <p>획일적인 제품 판매가 아닌, 개인의 건강 상태에 맞는 맞춤형 솔루션을 안내해 드립니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual reveal">
+      <div class="why-visual-icon">🌾</div>
+      <div class="why-visual-title">자연에서 과학으로,<br>과학에서 건강으로</div>
+      <p class="why-visual-text">
+        유사나의 모든 제품은 자연 유래 원료를 바탕으로 최신 과학 기술을 접목해 만들어집니다. 
+        몸에 좋은 것을 넘어, 몸이 실제로 활용할 수 있는 영양소를 담았습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <p class="section-eyebrow reveal">고객 후기</p>
+  <h2 class="section-title reveal">직접 경험한 <em>변화의 이야기</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">6개월째 CellSentials를 복용 중인데, 피로감이 확실히 줄었어요. 예전엔 오후만 되면 졸렸는데 이제 하루 종일 활기차게 지낼 수 있어요.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🌿</div>
+        <div>
+          <div class="author-name">김OO 고객 (40대, 직장인)</div>
+          <div class="author-since">복용 6개월차</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">갱년기 증상으로 힘들었는데 Active Calcium과 BiOmega를 함께 추천받았어요. 2개월 정도 지나니 관절도 덜 아프고 잠도 잘 자게 됐습니다.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🌸</div>
+        <div>
+          <div class="author-name">박OO 고객 (50대, 주부)</div>
+          <div class="author-since">복용 2개월차</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">음주가 잦은 직업 특성상 간 건강이 걱정됐는데, Hepasil DTX를 꾸준히 먹고 검사 수치가 정상으로 돌아왔습니다. 정말 놀랐어요.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🍃</div>
+        <div>
+          <div class="author-name">이OO 고객 (30대, 영업직)</div>
+          <div class="author-since">복용 4개월차</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="cta-title">지금 바로 <em>상담</em>받아보세요</h2>
+  <p class="cta-subtitle">
+    어떤 제품이 나에게 맞는지 모르겠다면?<br>
+    카카오톡이나 전화로 편하게 문의해 주세요. 맞춤형 솔루션을 안내해 드립니다.
+  </p>
+  <div class="cta-buttons">
+    <a href="https://open.kakao.com/o/example" class="btn-kakao">
+      💛 카카오톡 채널 문의
+    </a>
+    <a href="tel:010-0000-0000" class="btn-phone">
+      📞 전화 문의 010-0000-0000
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">USANA <span>건강한 하루</span></div>
+      <div class="footer-tagline">자연에서 온 영양, 과학이 만든 건강</div>
+    </div>
+    <div class="footer-contact">
+      <div class="footer-contact-label">문의 전화</div>
+      <div class="footer-contact-num">010-0000-0000</div>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 USANA 건강한 하루. All rights reserved.</div>
+    <div class="footer-disclaimer">본 페이지는 USANA 제품을 소개하는 개인 홍보 페이지입니다. 제품 구매 및 자세한 상담은 문의를 통해 안내드립니다.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 30
+      ? '0 4px 24px rgba(92,74,53,0.08)'
+      : 'none';
+  });
+</script>
+
+</body>
+</html>
